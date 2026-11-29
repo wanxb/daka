@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "dashi-animationstyle": {
+      "source": "chuspeeism/dashi-animationstyle",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "32721d509f2aea2477de2f2212462e2c83a8c98a4965b18ba6a308af72d225b4"
+    },
+    "remotion-best-practices": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "computedHash": "151abd669aa6ea53006f54f99ec77becedbb657d2d0182aa451151c44290e4ac"
+    },
+    "remotion-render": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "computedHash": "b2c14ee6178e5a70e40575b944740b6b737397002ab22c96496a41d01539f1bf"
+    },
+    "video-shotcraft": {
+      "source": "Vincentwei1021/video-shotcraft",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "eba0aaeecc0788596370be033003cff9ef67162df4cac0ceb37da39157557946"
+    }
+  }
+}
