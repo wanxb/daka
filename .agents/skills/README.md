@@ -15,7 +15,28 @@
 | 品牌官网设计 | `design-taste-frontend` | https://github.com/leonxlnx/taste-skill/tree/main/skills/taste-skill ，2026-11-26安装；其脚本要求Node 22+ |
 | 落地页文案 | `copywriting` | https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting ，2026-11-26安装 |
 
-共 15 个顶层技能目录；微信开发者工具包另带 9 个场景子技能。
+微信开发者工具包另带 9 个场景子技能。
+
+## 视频制作技能
+
+2026-12-01 安装到项目的 `.agents/skills/`。后续视频任务按根目录 `AGENTS.md` 选用。
+
+| 技能 | 用途 | 来源 |
+|---|---|---|
+| `bang-motion` | 浏览器里的 HTML 宣传片、片头和讲解动画 | [Bang Motion](https://github.com/bangtutorial/bang-motion) |
+| `hyperframes`、`hyperframes-cli` | HTML 视频工程、时间线、预览和渲染 | [HyperFrames](https://github.com/heygen-com/hyperframes/tree/main/skills) |
+| `hyperframes-registry`、`media-use` | 查找可编辑的动效组件，处理素材与媒体轨 | [HyperFrames](https://github.com/heygen-com/hyperframes/tree/main/skills) |
+| `choreograph`、`improve-animations` | 多元素动效编排和已有动画的缓动、节奏精修 | [Emil Kowalski Skills](https://github.com/emilkowalski/skills) |
+| `kinetic-typography` | 动态标题、数字和按拍点排布文字 | [iart Kinetic Typography](https://github.com/iart-ai/kinetic-typography-skills) |
+
+现有 `video-shotcraft`、`remotion-best-practices` 和 `remotion-render` 位于 `media/promo-jump/remotion-v2/.agents/skills/`。选镜头先参考 Video ShotCraft 的镜头卡，HTML 项目再按需选组件。HyperFrames 0.10.4 要求 Node.js ≥ 22.19.0，本机默认 Node 20 时可用以下命令选择独立运行时。
+
+```powershell
+$videoNode = npx.cmd --yes --package=node@22 -c "node -p process.execPath"
+$env:Path = (Split-Path -Parent $videoNode) + ';' + $env:Path
+$env:npm_execpath = 'C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js'
+& $videoNode .agents/skills/hyperframes/scripts/plugin-cli.mjs --cli-version 0.10.4 --version
+```
 
 ## 使用约定
 

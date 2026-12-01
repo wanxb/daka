@@ -1,0 +1,76 @@
+{
+  "question": [
+    {
+      "src": "question-0.mp3",
+      "line": "这个月，你读了多少页？",
+      "from": 16,
+      "frames": 81
+    }
+  ],
+  "reading": [
+    {
+      "src": "reading-0.mp3",
+      "line": "今晚读了十八页，用了二十五分钟。",
+      "from": 12,
+      "frames": 107
+    },
+    {
+      "src": "reading-1.mp3",
+      "line": "打开北极星打卡，把时间和页数一起记下来。",
+      "from": 127,
+      "frames": 138
+    }
+  ],
+  "examples": [
+    {
+      "src": "examples-0.mp3",
+      "line": "跳绳可以按次数记。",
+      "from": 12,
+      "frames": 73
+    },
+    {
+      "src": "examples-1.mp3",
+      "line": "做力量训练，也可以只记练了多久。",
+      "from": 225,
+      "frames": 109
+    }
+  ],
+  "cumulative": [
+    {
+      "src": "cumulative-0.mp3",
+      "line": "过几天再看，读过的每一页都算进了累计。",
+      "from": 12,
+      "frames": 132
+    }
+  ],
+  "distribution": [
+    {
+      "src": "distribution-0.mp3",
+      "line": "想知道哪天读得最久，就看分布。",
+      "from": 12,
+      "frames": 112
+    }
+  ],
+  "calendar": [
+    {
+      "src": "calendar-0.mp3",
+      "line": "想翻回某一天，就在日历里找到那天的记录。",
+      "from": 12,
+      "frames": 143
+    }
+  ],
+  "close": [
+    {
+      "src": "close-0.mp3",
+      "line": "今晚还有几页要读？",
+      "from": 12,
+      "frames": 70
+    },
+    {
+      "src": "close-1.mp3",
+      "line": "微信搜「北极星打卡」，记下今天的这一笔。",
+      "from": 90,
+      "frames": 131
+    }
+  ]
+}

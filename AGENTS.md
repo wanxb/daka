@@ -38,6 +38,8 @@
 - 应用图标统一使用本地Phosphor Regular，保留旧标识；外观样式10色、15图标，默认各5项，「更多外观」展开，收起保持当前选择可见。展开状态不入项目/草稿；资源盘点和映射见 `docs/design/外观资源.md`。
 
 - 项目技能位于 `.agents/skills/`，来源和安装状态见 `.agents/skills/README.md`。
+- 制作、改版或审阅本项目宣传片、教程、HTML 视频预览时，先读 `media/promo-jump/remotion-v2/.agents/skills/video-shotcraft/SKILL.md` 做内容拆解和镜头设计。HTML 路线读 `.agents/skills/bang-motion/SKILL.md`，HyperFrames 工程读 `.agents/skills/hyperframes/SKILL.md` 及 `.agents/skills/hyperframes-registry/SKILL.md`，已有 Remotion 工程沿用视频目录下的 `remotion-best-practices`，导出时再读 `remotion-render`。
+- 制作动态字幕、数字或标题时按需使用 `kinetic-typography`。协调多元素进出场用 `choreograph`，精修已有镜头的节奏、缓动与切点用 `improve-animations`。打开相关技能目录的 `SKILL.md` 后按镜头需要采用配方。保留完整的小程序原始界面，优先给 HTML 或时间线预览，按用户要求决定是否导出。第三方技能内的使用上报需要用户明确授权。
 - 微信工具操作优先使用 `wechatide-skill`，命令与参数以该版本官方工具注册表和帮助为准。
 - 本机 CLI 为 `D:/Tencent/微信web开发者工具/wechatide.cmd`；短命令不在 PATH 时使用绝对路径。
 - 视觉设计和体验评审结合 `ui-ux-pro-max`、`frontend-design` 和 Apple HIG；Skyline 技能按选定渲染方案使用。

@@ -1,5 +1,19 @@
 // Scale the original 390px artboard without duplicating its layout; only the leading preview accepts interaction.
 const previews = document.querySelectorAll('.demo-window');
+// The poster stays quiet until an explicit click; native controls own seeking, pausing and fullscreen playback.
+const productFilm = document.querySelector('.product-film');
+const filmPlay = document.querySelector('.film-play');
+filmPlay.addEventListener('click', () => {
+  productFilm.play().catch(() => {
+    filmPlay.hidden = false;
+  });
+});
+productFilm.addEventListener('play', () => {
+  filmPlay.hidden = true;
+});
+productFilm.addEventListener('ended', () => {
+  filmPlay.hidden = false;
+});
 const resize = new ResizeObserver((entries) => {
   for (const entry of entries) {
     entry.target.style.setProperty('--frame-scale', String(entry.contentRect.width / 390));

@@ -9,6 +9,13 @@ coverage/
 /reports/
 /test-results/
 /playwright-report/
+# Nested video and browser tools also generate disposable diagnostics; keep their authored tests and source fixtures.
+test-results/
+playwright-report/
+.pytest_cache/
+.wrangler/
+*.cpuprofile
+*.heapprofile
 *.log
 npm-debug.log*
 

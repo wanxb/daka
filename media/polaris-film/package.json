@@ -1,0 +1,17 @@
+{
+  "name": "polaris-film",
+  "private": true,
+  "scripts": {
+    "preview:build": "esbuild preview.jsx --bundle --outfile=.build/preview.js --minify",
+    "studio": "remotion studio index.jsx --public-dir=public",
+    "render": "remotion render index.jsx PolarisFilm Polaris-This-Entry.mp4 --public-dir=public"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/player": "4.0.547",
+    "esbuild": "0.28.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  }
+}

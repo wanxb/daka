@@ -1,3 +1,6 @@
 # Rendered exports can be reproduced from the checked-in timelines and source assets.
 /promo-jump/*.mp4
 /promo-jump/remotion-v2/*.mp4
+/polaris-film/*.mp4
+# Voice auditions are disposable candidates; the selected narration files stay beside the film source.
+/polaris-film/public/audio/auditions/

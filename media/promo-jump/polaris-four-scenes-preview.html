@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天的投入，回头看得见 · 北极星打卡</title>
+<style>
+:root{--ink:#241d32;--text:#625870;--paper:#f6f0e7;--accent:#6745c6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(10px,3vw,35px);background:#ded7cc;color:var(--ink);font:15px "Instrument Sans","Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:13px;background:var(--paper);box-shadow:0 18px 55px #2b193026}
+.screen.portrait{aspect-ratio:9/16;max-width:min(500px,calc((100dvh - 175px) * 9 / 16));margin:auto}
+.screen:fullscreen{max-width:none;width:100%;height:100%;border-radius:0}
+.stage{position:absolute;width:1500px;height:843.75px;left:50%;top:50%;overflow:hidden;isolation:isolate;transform:translate(-50%,-50%) scale(var(--fit,1));background:var(--paper)}
+.stage.portrait{width:844px;height:1500px}
+.paper,.grain,.finish,.wipe{position:absolute;inset:0}
+.paper{background:radial-gradient(ellipse at 79% 12%,#fffbee 0,transparent 57%),radial-gradient(ellipse at 100% 99%,var(--light,#d9caeb),transparent 65%),#f8f1e5}
+.grain{opacity:.21;background:url(remotion-v2/public/polaris-grain.png);pointer-events:none}
+.rules{position:absolute;inset:-125px;background:repeating-linear-gradient(180deg,transparent 0 51px,#7b66972c 52px 53px);opacity:.78}
+.brand{position:absolute;top:52px;left:83px;display:flex;align-items:center;gap:13px;font-size:23px;letter-spacing:2px}
+.brand img{width:40px;height:40px;border-radius:9px}
+.title{position:absolute;left:90px;top:210px;width:710px}
+.title h1{margin:0;font-size:69px;line-height:1.15;letter-spacing:-2px;white-space:pre-line}
+.title p{margin:25px 0 0;font-size:32px;line-height:1.45;color:var(--text);white-space:pre-line}
+.value{position:absolute;left:90px;top:518px;min-width:275px;padding:19px 27px 24px;background:#fffaf2;border-radius:8px;border-left:5px solid var(--accent);color:var(--accent);font-size:49px;font-weight:720;box-shadow:0 11px 29px #37254418;font-variant-numeric:tabular-nums}
+.note{position:absolute;left:92px;bottom:37px;color:var(--text);font-size:19px}
+.phone{position:absolute;left:0;top:56px;width:338px;height:728px;border-radius:24px;overflow:hidden;background:#f0edf4;box-shadow:0 17px 52px #2618473d,0 0 0 1px #594c6238}
+.phone img,.phone video{position:absolute;top:-1px;left:-2px;width:342px;aspect-ratio:332/718}
+/* Composite the opening motion within the fixed phone viewport. The resting frame is the original capture. */
+.phone-opening{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.phone-opening[hidden]{display:none}
+.phone-opening .opening-layer{position:absolute;inset:0}
+.phone video{visibility:hidden}
+.phone video.live{visibility:visible}
+.tap{position:absolute;width:27px;height:27px;border:2px solid #8060d1;border-radius:50%;box-shadow:0 0 0 7px #aa8dfa58;transform:translate(-50%,-50%);background:#eee4ff75}
+.prop,.sticker{position:absolute;pointer-events:none}
+.prop{left:846px;top:154px;width:480px;display:grid;justify-items:center;gap:0}
+/* A transparent drawing keeps the paper background continuous behind the character. */
+.prop-motion{display:block;width:100%;height:auto}
+.prop-label{color:var(--text);font-size:38px;font-weight:700;letter-spacing:.12em}
+.sticker{padding:14px 24px;white-space:nowrap;border-radius:10px;background:#f8e7b9;color:#554069;font-size:40px;font-weight:680;box-shadow:0 9px 22px #4a385725}
+/* Example shots reserve a lane beside the original app capture and below the headline. */
+.prop.example{left:1005px;top:355px;width:410px}
+.prop.example.reading{left:465px;width:435px}
+.wipe{background:linear-gradient(105deg,#eee5f4ea 7%,#fbf4e8 58%,transparent 98%);width:64%;pointer-events:none}
+.finish{background:radial-gradient(ellipse at 80% 82%,#614683 0,transparent 62%),#2d223f;color:#fff6ec}
+.finish .summary{position:absolute;left:118px;top:208px}
+.finish h2{margin:0;font-size:89px;letter-spacing:-4px}
+.finish p{margin:24px 0 0;font-size:32px;color:#e1d3f0}
+.tiles{display:flex;gap:17px;margin-top:42px}
+.tiles span{border:1px solid #e6d3fa57;border-radius:8px;padding:9px 17px;font-size:25px;color:#f2e3ff}
+.scan{position:absolute;right:135px;top:235px;text-align:center}
+.scan img{display:block;width:282px;height:282px;margin:auto;padding:10px;border-radius:21px;background:#fff;box-shadow:0 14px 50px #140d2680}
+.scan p{font-size:24px;margin-top:19px}
+.recap{position:absolute;right:130px;top:201px;width:520px;height:430px;pointer-events:none}
+.recap img{position:absolute;top:0;width:178px;border-radius:16px;box-shadow:0 15px 40px #0e081c66}
+.portrait .brand{left:62px;top:54px}
+.portrait .title{left:63px;top:135px;width:715px;text-align:center}
+.portrait .title h1{font-size:59px}
+.portrait .title p{font-size:30px;margin-top:15px}
+.portrait .phone{top:412px;width:454px;height:981px;border-radius:29px}
+.portrait .phone img,.portrait .phone video{width:458px}
+.portrait .value{left:42px;top:342px;padding:10px 16px;font-size:32px}
+.portrait .note{left:52px;bottom:39px}
+.portrait .prop{left:147px;top:432px;width:550px}
+.portrait .sticker{font-size:33px;padding:12px 16px}
+.portrait .prop.example{left:503px;top:744px;width:334px}
+.portrait .prop.example.reading{left:505px;top:680px;width:338px}
+.portrait .finish .summary{top:200px;left:0;width:100%;text-align:center}
+.portrait .finish h2{font-size:73px}
+.portrait .tiles{justify-content:center}
+.portrait .scan{top:630px;right:0;width:100%}
+.portrait .scan img{width:350px;height:350px}
+.portrait .recap{top:630px;right:151px}
+.controls{display:flex;align-items:center;gap:9px;margin:15px 0 9px}
+button{border:1px solid #a593b596;border-radius:8px;padding:8px 12px;color:inherit;background:#f9f4ec;font:inherit;white-space:nowrap;cursor:pointer}
+button:hover,button[aria-current=true],button[aria-pressed=true]{background:#eadff7;border-color:#9a79d3}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input{flex:1;min-width:35px;accent-color:#6745c6}
+output{white-space:nowrap;color:var(--text);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{padding:5px 9px}
+@media(max-width:615px){.controls{flex-wrap:wrap}.controls button{padding:6px 8px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="screen" id="screen" aria-label="北极星打卡 · 今天的投入，回头看得见">
+    <div class="stage" id="stage">
+      <div class="paper"></div><div class="rules" id="rules" aria-hidden="true"></div><div class="grain"></div>
+      <div class="brand"><img src="remotion-v2/public/brand.png" alt="">北极星打卡</div>
+      <div class="title" id="title"><h1 id="headline"></h1><p id="subtitle"></p></div>
+      <div class="value" id="value"></div>
+      <div class="prop" id="prop" aria-hidden="true">
+        <canvas class="prop-motion" id="propMotion" width="960" height="820"></canvas>
+        <span class="prop-label" id="propLabel">阅读</span>
+      </div>
+      <div class="phone" id="phone">
+        <img id="still" src="remotion-v2/public/reading-home.jpg" alt="北极星打卡小程序页面">
+        <video id="video" muted playsinline preload="auto" src="remotion-v2/public/reading-action.mp4"></video>
+        <div class="phone-opening" id="phoneOpening" aria-hidden="true" hidden>
+          <div class="opening-layer" id="openingBase"><img id="openingBaseImage" alt=""></div>
+          <div class="opening-layer" id="openingFront"><img id="openingFrontImage" alt=""></div>
+        </div>
+        <span class="tap" id="tap" aria-hidden="true"></span>
+      </div>
+      <div class="sticker" id="sticker" aria-hidden="true"></div>
+      <div class="note" id="note">小程序实录与原始截图 · 演示数据</div>
+      <div class="finish" id="finish">
+        <div class="summary"><h2 id="closing">从量变到质变</h2><p id="ending">今天的投入，回头看得见。</p>
+          <div class="tiles"><span>阅读</span><span>跳绳</span><span>运动</span><span>洗车</span></div>
+        </div>
+        <div class="recap" id="recap" aria-hidden="true">
+          <img src="remotion-v2/public/reading-pages.jpg" alt="">
+          <img src="remotion-v2/public/multi-strength-distribution.jpg" alt="">
+          <img src="remotion-v2/public/reading-calendar.jpg" alt="">
+        </div>
+        <div class="scan" id="scan"><img src="remotion-v2/public/miniprogram-code.jpg" alt="北极星打卡小程序码"><p>微信扫码打开北极星打卡</p></div>
+      </div>
+      <div class="wipe" id="wipe" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="play" type="button">播放</button>
+    <input id="scrub" type="range" min="0" step=".01" value="0" aria-label="播放进度">
+    <output id="clock" for="scrub"></output>
+    <button id="mute" type="button" aria-pressed="false">静音</button>
+    <button id="ratio" type="button" aria-pressed="false">竖屏试排</button>
+    <button id="full" type="button">全屏</button>
+  </div>
+  <nav id="chapters" aria-label="镜头"></nav>
+  <audio id="score" preload="auto" loop src="remotion-v2/public/polaris-paper.wav"></audio>
+</main>
+<script>
+// Hold the fully revealed homepage before the next transition. Resume the original edit
+// clock afterward so screen recordings, animation beats and sound cues keep their timing.
+const homeHoldAt=4;
+const homeHoldDuration=1.5;
+const duration=51+homeHoldDuration;
+function editTime(playbackTime){
+ return playbackTime-Math.min(homeHoldDuration,Math.max(0,playbackTime-homeHoldAt));
+}
+const outroAt=42;
+const recordingStart=4.85;
+const recordingEnd=12.2;
+const saveAt=8.9;
+// Clear the character before the homepage begins its own entrance.
+const liftExit=3.12;
+const homeAt=3.50;
+const root='remotion-v2/public/';
+const ui=Object.fromEntries(['screen','stage','rules','title','headline','subtitle','value','prop','propMotion','propLabel','phone','still','video','phoneOpening','openingBase','openingBaseImage','openingFront','openingFrontImage','tap','sticker','note','finish','recap','scan','wipe','play','scrub','clock','mute','ratio','full','chapters','score'].map(id=>[id,document.getElementById(id)]));
+ui.scrub.max=duration;
+const recapCards=[...ui.recap.children];
+// Match cuts retain the character's position and identity while its activity changes.
+const openingExamples=[
+ {at:0,label:'阅读',pose:'read'},
+ {at:1.1,label:'跳绳',pose:'rope'},
+ {at:2.16,label:'健身',pose:'lift'},
+];
+const drawing=ui.propMotion.getContext('2d');
+const palette={ink:'#30213e',skin:'#efad89',shirt:'#7955c6',shade:'#5c3c9e',pants:'#342947',shoe:'#fff6e7',coral:'#bc5167'};
+
+// Each limb follows joint coordinates so props travel with the hands at any scrub position.
+function stroke(points,color,width){
+ drawing.beginPath();
+ drawing.moveTo(...points[0]);
+ for(const point of points.slice(1))drawing.lineTo(...point);
+ drawing.strokeStyle=color;
+ drawing.lineWidth=width;
+ drawing.stroke();
+}
+function oval(x,y,width,height,color,angle=0){
+ drawing.beginPath();
+ drawing.ellipse(x,y,width,height,angle,0,2*Math.PI);
+ drawing.fillStyle=color;
+ drawing.fill();
+}
+function shape(path,color){
+ drawing.fillStyle=color;
+ drawing.fill(new Path2D(path));
+}
+
+function drawActivity(pose,time){
+ const desk=pose==='desk', reading=pose==='read'||desk;
+ const alternating=pose==='rope-step', skipping=pose==='rope'||alternating;
+ const curl=pose==='curl';
+ const spin=2*Math.PI*(time/(alternating?.62:.50)+.17);
+ // Alternating feet distinguish the longer rope example from the opening's two-foot jumps.
+ const stride=alternating?Math.cos(spin/2)*16:0;
+ const air=skipping?Math.pow(Math.max(0,Math.cos(spin)),.78):0;
+ const press=pose==='lift'?(1-Math.cos(2*Math.PI*time/.91))/2:0;
+ const curlPhase=(1-Math.cos(2*Math.PI*time/1.65))/2;
+ const bounce=reading?2*Math.sin(time*7):-41*air+5*Math.max(0,Math.sin(Math.PI*press));
+ const leftHand=reading?[213,270]:skipping?[145,242]:curl?[171-10*curlPhase,293-81*curlPhase]:[159-12*press,194-110*press];
+ const rightHand=reading?[274,270]:skipping?[335,242]:curl?[319-10*curlPhase,212+81*curlPhase]:[321+12*press,194-110*press];
+
+ drawing.setTransform(2,0,0,2,0,0);
+ drawing.clearRect(0,0,480,410);
+ drawing.lineCap='round';
+ drawing.lineJoin='round';
+ oval(240,374,123-26*air,13-4*air,'#62507724');
+ if(pose==='read'){
+  // The stool anchors the seated pose against the same ground plane used by the two standing poses.
+  stroke([[195,315],[186,366]],'#9d6b67',11);
+  stroke([[251,315],[262,366]],'#9d6b67',11);
+  stroke([[186,314],[256,314]],'#c17f72',15);
+ }
+ drawing.save();
+ drawing.translate(0,bounce);
+
+ // The rope passes behind the silhouette overhead and in front as it sweeps under the shoes.
+ const ropeDepth=Math.cos(spin);
+ const ropeY=218+224*ropeDepth;
+ const drawRope=()=>{
+  drawing.beginPath();
+  drawing.moveTo(...leftHand);
+  drawing.bezierCurveTo(67,ropeY,413,ropeY,...rightHand);
+  drawing.lineWidth=6;
+  drawing.strokeStyle=palette.coral;
+  drawing.stroke();
+ };
+ if(skipping&&ropeDepth<0)drawRope();
+
+ const seated=pose==='read';
+ const leftFoot=seated?[297,362]:[211-9*press,363+4*air-Math.max(0,stride)];
+ const rightFoot=seated?[329,354]:[269+9*press,363+4*air+Math.min(0,stride)];
+ stroke(seated?[[228,293],[310,315],rightFoot]:[[254,281],[263+15*press,325-10*air],rightFoot],'#514265',27);
+ stroke(seated?[[216,296],[272,320],leftFoot]:[[225,281],[215-15*press,326-10*air],leftFoot],palette.pants,30);
+ for(const [x,y] of [rightFoot,leftFoot]){
+  stroke([[x-10,y+4],[x+16,y+4]],palette.ink,17);
+  stroke([[x-10,y+1],[x+16,y+1]],palette.shoe,13);
+  stroke([[x+3,y-4],[x+7,y-4]],'#b79adf',3);
+ }
+
+ // Hair, face and shirt share one design across all three action poses.
+ shape('M204 190 Q236 174 276 195 Q288 226 268 295 Q238 310 205 296 Q187 258 191 219 Q192 201 204 190Z',palette.shirt);
+ shape('M191 222 Q207 281 265 280 L268 295 Q238 310 205 296 Q189 266 191 222Z',palette.shade);
+ stroke([[237,168],[237,190]],palette.skin,22);
+ oval(238,143,44,45,palette.skin,reading?.2:0);
+ oval(198,150,10,12,'#e6967b');
+ shape('M192 148 Q176 110 205 92 Q225 75 253 86 Q272 86 282 102 Q295 126 278 133 Q261 123 256 110 Q237 130 208 132 L204 150 Q198 143 192 148Z',palette.ink);
+ oval(237,145+(reading?5:0),3.4,4,palette.ink);
+ oval(260,141+(reading?5:0),3.4,4,palette.ink);
+ oval(223,159,8,4,'#df876e');
+ stroke([[247,160],[253,161],[258,158]],'#854b51',2.5);
+ shape('M236 224 L241 235 L252 240 L241 245 L236 256 L231 245 L220 240 L231 235Z','#f7e6ab');
+
+ const leftElbow=reading?[192,254]:skipping?[169,237]:curl?[182,254]:[164-13*press,241-66*press];
+ const rightElbow=reading?[288,247]:skipping?[311,237]:curl?[299,254]:[316+13*press,241-66*press];
+ for(const [shoulder,elbow,hand] of [[[201,206],leftElbow,leftHand],[[274,207],rightElbow,rightHand]]){
+  stroke([shoulder,elbow,hand],palette.skin,17);
+  stroke([shoulder,[(shoulder[0]+elbow[0])/2,(shoulder[1]+elbow[1])/2]],palette.shirt,26);
+ }
+
+ if(reading){
+  if(desk){
+   // The standing desk gives this shot a distinct silhouette and makes the book part of the setting.
+   stroke([[164,286],[153,371]],'#8f6258',12);
+   stroke([[322,286],[333,371]],'#8f6258',12);
+   stroke([[149,283],[337,283]],'#bf8973',15);
+   stroke([[308,264],[328,264]],'#667e73',13);
+   stroke([[307,254],[329,254]],'#f1d774',9);
+  }
+  // A page pivots at the spine and exposes its reverse side through the turn.
+  shape('M187 244 Q216 234 241 250 Q269 233 296 244 L286 284 Q259 278 241 291 Q217 279 197 286Z',palette.coral);
+  shape('M192 236 Q217 230 241 248 Q264 230 291 236 L284 277 Q260 274 241 286 Q217 275 200 279Z','#fff1cf');
+  stroke([[241,249],[241,285]],'#c49898',2);
+  stroke([[203,248],[215,249],[229,255]],'#d6b998',2.5);
+  stroke([[254,256],[268,250],[281,248]],'#d6b998',2.5);
+  const page=desk?clamp(((time+.22)%2.35-.54)/.74):clamp((time-.22)/.66);
+  const edge=241+42*Math.cos(Math.PI*page);
+  const lift=23*Math.sin(Math.PI*page);
+  shape(`M241 248 Q${(241+edge)/2} ${225-lift} ${edge} ${237-lift} L${edge} ${275-lift} Q${(241+edge)/2} ${270-lift} 241 284Z`,page<.5?'#fff8e3':'#f5deb7');
+ }else if(skipping){
+  if(ropeDepth>=0)drawRope();
+  for(const [x,y] of [leftHand,rightHand])stroke([[x-4,y-7],[x+4,y+7]],palette.ink,8);
+ }else{
+  // Keeping the plates level makes both the press and alternating curls legible at preview size.
+  for(const [x,y] of [leftHand,rightHand]){
+   stroke([[x-23,y],[x+23,y]],'#b593d7',7);
+   for(const plate of [x-23,x+23]){
+    stroke([[plate,y-12],[plate,y+12]],palette.ink,13);
+    stroke([[plate,y-9],[plate,y-3]],'#71548f',3);
+   }
+   oval(x,y,7,8,palette.skin);
+  }
+ }
+ drawing.restore();
+}
+// Each visible UI state has its own copy and exact entry time.
+const scenes=[
+ {at:0,label:'开场',head:'一万小时，\n从今天开始。',sub:'读几页，跳一组，练一会儿。',color:'#6745c6',light:'#daccf1',frames:[[homeAt,'reading-home']]},
+ {at:4.2,label:'阅读',head:'记下这次阅读',sub:'时间和页数，一起记。',color:'#6745c6',light:'#dac9f3',frames:[[4.2,'reading-panel'],[8.9,'reading-saved']]},
+ {at:12.8,label:'累计',head:'18 页，添进总数',sub:'阶梯线上，多了这一次阅读。',value:'230 + 18 = 248 页',color:'#6745c6',light:'#d4c4eb',frames:[[12.8,'reading-pages']]},
+ {at:16.9,label:'日历',head:'翻回 11 月 28 日',sub:'在日历上点选 28 日。',color:'#6745c6',light:'#d4c4eb',frames:[[16.9,'reading-calendar'],[18,'reading-selected'],[19.1,'reading-history']]},
+ {at:21.4,label:'跳绳',head:'这一组，跳了多少？',sub:'跳绳训练可以同时记次数和用时。',value:'1,000 次',color:'#b43a59',light:'#f0cad6',frames:[[21.4,'multi-rope']]},
+ {at:27,label:'运动',head:'只记训练时间',sub:'力量训练只填时长。',color:'#ad421f',light:'#efd0ba',frames:[[27,'multi-strength']]},
+ {at:29.65,label:'分布',head:'哪个月练得最多？',sub:'在分布图里比较各月训练时间。',value:'11 月最多',color:'#ad421f',light:'#efd0ba',frames:[[29.65,'multi-strength-distribution']]},
+ {at:35.3,label:'月频率',head:'洗车，按月看',sub:'这个项目用「次」记录数量。',value:'频率选「月」',color:'#ad421f',light:'#efdac6',frames:[[35.3,'multi-wash']]},
+ {at:outroAt,label:'收尾',head:'',sub:'',color:'#6745c6',light:'#d6c5eb',frames:[]},
+];
+// The reading illustration clears before the save confirmation needs the same space.
+// The strength recording and distribution chart share a continuous set of curls.
+const strengthExample={pose:'curl',start:27,end:35.23};
+const exampleShots={
+ 1:{pose:'desk',start:4.2,end:8.72},
+ 4:{pose:'rope-step',start:21.4,end:26.93},
+ 5:strengthExample,
+ 6:strengthExample,
+};
+// The crop starts at each captured sheet's top edge within the 718px source image.
+const pageOpenings={
+ 1:{base:'reading-home',sheetTop:409/718},
+ 2:{base:'reading-saved'},
+ 3:{base:'reading-pages',tab:true},
+ 4:{base:'reading-home',sheetTop:409/718},
+ 5:{base:'reading-home',sheetTop:478/718},
+ 6:{base:'reading-saved'},
+ 7:{base:'reading-home'},
+};
+const chapterButtons=scenes.map(({at,label})=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent=label;
+ // Chapter buttons target the playback clock, including the extra homepage hold.
+ button.addEventListener('click',()=>seek(at===0?0:at+.7+homeHoldDuration));
+ ui.chapters.append(button);
+ return button;
+});
+for(const scene of scenes) for(const [,name] of scene.frames) new Image().src=root+name+'.jpg';
+
+let position=0, anchor=0, active=false, raf=0, portrait=false, lastScene=-1, soundContext;
+const clamp=value=>Math.max(0,Math.min(1,value));
+const ramp=(time,start,length)=>clamp((time-start)/length);
+const ease=(time,start,length)=>1-Math.pow(1-ramp(time,start,length),3);
+const show=(node,value)=>{
+ node.style.opacity=clamp(value);
+ node.style.visibility=value>0?'visible':'hidden';
+};
+const stamp=time=>Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0');
+function fit(){
+ const [width,height]=portrait?[844,1500]:[1500,843.75];
+ ui.stage.style.setProperty('--fit',Math.min(ui.screen.clientWidth/width,ui.screen.clientHeight/height));
+}
+new ResizeObserver(fit).observe(ui.screen);
+
+// Resynchronize the native recording when seeking, while leaving the save feedback at recorded speed.
+function videoAt(playbackTime,hard){
+ const time=editTime(playbackTime);
+ const inClip=time>=recordingStart&&time<recordingEnd;
+ ui.video.classList.toggle('live',inClip&&ui.video.readyState>=2);
+ if(!inClip){if(!ui.video.paused)ui.video.pause();return;}
+ // Skip the initial hold and play through the original save feedback at normal speed.
+ const expected=.85+time-recordingStart;
+ // Leave an in-flight seek alone during playback so the decoder can finish it.
+ if(ui.video.readyState>=1&&(hard||(!ui.video.seeking&&Math.abs(ui.video.currentTime-expected)>.22)))ui.video.currentTime=expected;
+ if(active&&ui.video.paused)ui.video.play().catch(()=>{});
+ if(!active&&!ui.video.paused)ui.video.pause();
+}
+
+// Rebuild the opening from the same captures used by the surrounding shots.
+// Drive it from the edit clock so it also renders correctly when paused or scrubbed.
+function phoneOpeningAt(opening,frame,local){
+ const length=opening?.tab ? .18 : .44;
+ ui.phoneOpening.hidden=!opening||!frame||local>=length;
+ if(ui.phoneOpening.hidden)return;
+
+ const base=root+opening.base+'.jpg';
+ const front=root+frame+'.jpg';
+ if(ui.openingBaseImage.getAttribute('src')!==base)ui.openingBaseImage.src=base;
+ if(ui.openingFrontImage.getAttribute('src')!==front)ui.openingFrontImage.src=front;
+ const progress=ease(local,0,length);
+ const top=opening.sheetTop;
+ // Keep the home capture opaque behind the rising sheet so the final sheet cannot bleed through.
+ ui.openingBase.style.filter=top?'brightness('+(1-.28*progress)+')':'none';
+ ui.openingFront.style.clipPath=top?'inset('+top*100+'% 0 0)':'none';
+ ui.openingFront.style.transform=top?'translateY('+((1-top)*(1-progress)*100)+'%)':
+  opening.tab?'none':'translateX('+((1-progress)*100)+'%)';
+ ui.openingFront.style.opacity=opening.tab?progress:1;
+}
+
+function render(playbackTime,hard=false){
+ position=playbackTime;
+ const time=editTime(playbackTime);
+ const index=scenes.findLastIndex(scene=>scene.at<=time);
+ const scene=scenes[index];
+ const local=time-scene.at;
+ if(lastScene!==index){
+  lastScene=index;
+  ui.headline.textContent=scene.head;
+  ui.subtitle.textContent=scene.sub;
+  ui.stage.style.setProperty('--accent',scene.color);
+  ui.stage.style.setProperty('--light',scene.light);
+  chapterButtons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
+ }
+ ui.rules.style.transform='translateY('+(-time*2)+'px) rotate('+(-6+ease(time,12.55,1.05)*6)+'deg)';
+ const reveal=ease(local,0,.70);
+ ui.title.style.transform='translateY('+((1-reveal)*25)+'px)';
+ show(ui.title,index===0||hard?1:reveal);
+ const introOpacity=index===0?1-ramp(time,liftExit,.28):0;
+ const activity=exampleShots[index];
+ const activityOpacity=activity?ease(time,activity.start,.28)*(1-ramp(time,activity.end-.25,.25)):0;
+ ui.prop.classList.toggle('example',Boolean(activity));
+ ui.prop.classList.toggle('reading',activity?.pose==='desk');
+ show(ui.propLabel,introOpacity);
+ if(introOpacity>0){
+  const example=openingExamples.findLast(({at})=>at<=time);
+  const actionTime=Math.min(time,liftExit)-example.at;
+  if(ui.propLabel.textContent!==example.label)ui.propLabel.textContent=example.label;
+  drawActivity(example.pose,actionTime);
+  // Ease the character down into the app reveal while keeping all action frames seekable.
+  ui.prop.style.transform='translateY('+((1-introOpacity)*18)+'px) scale('+(1-(1-introOpacity)*.07)+')';
+ }else if(activityOpacity>0){
+  drawActivity(activity.pose,time-activity.start);
+  ui.prop.style.transform='translateY('+((1-activityOpacity)*10)+'px)';
+ }
+ show(ui.prop,Math.max(introOpacity,activityOpacity));
+
+ const frame=scene.frames.findLast(([at])=>at<=time);
+ if(frame){
+  const src=root+frame[1]+'.jpg';
+  if(ui.still.getAttribute('src')!==src)ui.still.src=src;
+ }
+ const showScreen=Boolean(frame);
+ const opening=pageOpenings[index];
+ phoneOpeningAt(opening,frame?.[1],local);
+ // The phone crosses the spread on the print-to-chart handoff. The portrait composition keeps a stable reading axis.
+ const cross=ease(time,12.55,.9);
+ // Keep the phone stationary through both scenes of the strength example.
+ const x=portrait?(activity?70:195):997-827*cross;
+ const phoneEntrance=opening?0:1-reveal;
+ ui.phone.style.transform='translate('+(x+phoneEntrance*(portrait?0:88))+'px,'+(portrait?0:43*cross)+'px) rotate('+(phoneEntrance*3)+'deg)';
+ // The phone stays visible during an internal transition so the motion reads as an app action.
+ show(ui.phone,showScreen?(index===0?ease(time,homeAt,.44):(opening||hard?1:reveal)):0);
+ ui.title.style.left=portrait?'63px':(90+606*cross)+'px';
+ ui.value.style.left=portrait?'42px':(90+606*cross)+'px';
+ let value=scene.value??'';
+ if(index===1&&time>=7.05)value=time<7.5?'25 分钟':'25 分钟 · 18 页';
+ if(index===3&&time>=18)value='25 分钟 · 18 页';
+ ui.subtitle.textContent=index===3&&time>=18?'那天的阅读记录就在下面。':scene.sub;
+ ui.value.textContent=value;
+ show(ui.value,value?(hard?1:ease(local,.5,.62)):0);
+ ui.note.style.left=portrait?'52px':(92+606*cross)+'px';
+ show(ui.note,showScreen?1:0);
+ // Highlights point to controls that are visible in the current capture.
+ const focus=index===4?[22.46,85,67]:index===7?[36.63,88,79]:null;
+ if(focus){
+  const [at,left,top]=focus;
+  Object.assign(ui.tap.style,{left:left+'%',top:top+'%'});
+  const pulse=ramp(time,at,.93);
+  show(ui.tap,Math.sin(Math.PI*pulse)*.9);
+ }else show(ui.tap,0);
+ const reaction=time>=saveAt&&time<11.45?[saveAt,11.45,'✨ 记下了']:
+  time>=18.67&&time<21.1?[18.67,21.1,'🔖 找到了']:
+  time>=37.15&&time<40.55?[37.15,40.55,'🗓️ 按月看']:null;
+ if(reaction){
+  const [start,end,label]=reaction;
+  ui.sticker.textContent=label;
+  const land=ease(time,start,.45);
+  Object.assign(ui.sticker.style,{left:portrait?'581px':(550+350*cross)+'px',top:portrait?'1405px':'650px',
+    transform:'translateY('+((1-land)*35)+'px) rotate(-6deg) scale('+(0.83+land*.17)+')'});
+  show(ui.sticker,land*(1-ramp(time,end-.28,.28)));
+ }else show(ui.sticker,0);
+ // These shots already have app-level motion, so reserve the full-frame wipe for the outro.
+ const turn=time>=41.93&&time<42.61?41.93:undefined;
+ const pass=turn!==undefined?ramp(time,turn,.68):0;
+ ui.wipe.style.transform='translateX('+(-110+pass*300)+'%)';
+ show(ui.wipe,pass?Math.sin(pass*Math.PI)*.76:0);
+ const close=ease(time,outroAt,.7);
+ ui.finish.style.transform='translateX('+((1-close)*100)+'%)';
+ show(ui.finish,close>0?1:0);
+ // Bring back the exact charts the viewer saw, then clear the area before the scan code enters.
+ recapCards.forEach((card,i)=>{
+  const land=ease(time,42.45+i*.17,.64);
+  card.style.transform='translate('+(40+i*139)+'px,'+((1-land)*65+i%2*23)+'px) rotate('+((i-1)*11*land)+'deg)';
+  show(card,land*(1-ramp(time,45.9,.58)));
+ });
+ show(ui.scan,ease(time,46.63,.52));
+ videoAt(playbackTime,hard);
+ ui.scrub.value=playbackTime;
+ ui.clock.value=stamp(playbackTime)+' / '+stamp(duration);
+}
+
+// Short synthesized accents are triggered only by a forward playback crossing, never by scrubbing.
+const cues=[[1.1,113],[1.48,137],[2.16,672],[saveAt,490],[12.8,250],[21.4,105],[21.78,128],[27,620],[35.3,220],[46.8,380]];
+function accent(pitch){
+ if(!soundContext||ui.score.muted)return;
+ const start=soundContext.currentTime;
+ const oscillator=soundContext.createOscillator();
+ const gain=soundContext.createGain();
+ oscillator.frequency.setValueAtTime(pitch,start);
+ oscillator.frequency.exponentialRampToValueAtTime(pitch*.74,start+.11);
+ gain.gain.setValueAtTime(.0001,start);
+ gain.gain.exponentialRampToValueAtTime(.063,start+.014);
+ gain.gain.exponentialRampToValueAtTime(.0001,start+.18);
+ oscillator.connect(gain).connect(soundContext.destination);
+ oscillator.start(start);oscillator.stop(start+.2);
+}
+function syncScore(time){
+ if(Number.isFinite(ui.score.duration))ui.score.currentTime=time%ui.score.duration;
+}
+function tick(now){
+ if(!active)return;
+ const previous=position;
+ // The next frame timestamp can predate a play or seek event. Keep that frame at the requested position.
+ const time=Math.min(duration,Math.max(previous,(now-anchor)/1000));
+ const previousEditTime=editTime(previous);
+ const currentEditTime=editTime(time);
+ if(time-previous<.3)for(const [at,pitch] of cues)if(previousEditTime<at&&currentEditTime>=at)accent(pitch);
+ render(time);
+ ui.score.volume=.58*(1-ramp(currentEditTime,48,3));
+ if(time>=duration)pause();
+ else raf=requestAnimationFrame(tick);
+}
+function pause(){
+ active=false;
+ cancelAnimationFrame(raf);
+ ui.score.pause();
+ ui.video.pause();
+ ui.play.textContent=position>=duration?'重播':'播放';
+}
+function seek(time){
+ if(active)anchor=performance.now()-time*1000;
+ syncScore(time);
+ render(time,true);
+ if(time>=duration)pause();
+ else if(!active)ui.play.textContent='播放';
+}
+ui.play.addEventListener('click',()=>{
+ if(active){pause();return;}
+ if(position>=duration)seek(0);
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(AudioEngine){
+  soundContext??=new AudioEngine();
+  soundContext.resume().catch(()=>{});
+ }
+ anchor=performance.now()-position*1000;
+ active=true;
+ ui.play.textContent='暂停';
+ syncScore(position);
+ ui.score.play().catch(()=>{});
+ raf=requestAnimationFrame(tick);
+});
+ui.scrub.addEventListener('input',()=>seek(Number(ui.scrub.value)));
+ui.mute.addEventListener('click',()=>{
+ ui.score.muted=!ui.score.muted;
+ ui.mute.textContent=ui.score.muted?'开声音':'静音';
+ ui.mute.setAttribute('aria-pressed',String(ui.score.muted));
+});
+ui.ratio.addEventListener('click',()=>{
+ portrait=!portrait;
+ ui.stage.classList.toggle('portrait',portrait);
+ ui.screen.classList.toggle('portrait',portrait);
+ ui.ratio.textContent=portrait?'横屏':'竖屏试排';
+ ui.ratio.setAttribute('aria-pressed',String(portrait));
+ fit();
+ render(position,true);
+});
+ui.full.addEventListener('click',()=>{
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ else ui.screen.requestFullscreen().catch(()=>{});
+});
+ui.video.addEventListener('loadeddata',()=>videoAt(position,true));
+ui.video.addEventListener('seeked',()=>videoAt(position,false));
+ui.score.addEventListener('loadedmetadata',()=>syncScore(position));
+fit();
+render(0,true);
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今天，又多读了 18 页 · 北极星打卡</title>
+<style>
+  :root { color-scheme:light; --ink:#282337; --purple:#6745c6; --muted:#665d72; --paper:#f5efe5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#dfd7ca; color:var(--ink); font:15px "Instrument Sans","Microsoft YaHei",sans-serif; padding:clamp(12px,3vw,35px); }
+  main { max-width:1510px; margin:auto; }
+  .screen { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:13px; background:var(--paper); box-shadow:0 16px 64px #33253d23; }
+  .screen:fullscreen { border-radius:0; }
+  .stage { position:absolute; width:1600px; height:900px; top:50%; left:50%; overflow:hidden; isolation:isolate; transform:translate(-50%,-50%) scale(var(--fit,1)); background:var(--paper); }
+  .paper { position:absolute; inset:-100px; background:radial-gradient(ellipse at 82% 13%,#fffdf5 5%,transparent 54%),radial-gradient(ellipse at 102% 88%,#d6c5e9 1%,transparent 62%),var(--paper); }
+  .paper::after { content:""; position:absolute; inset:0; background:url(remotion-v2/public/polaris-grain.png); opacity:.27; }
+  .rules { position:absolute; inset:-120px; opacity:.49; background:repeating-linear-gradient(180deg,transparent 0 64px,#a698ad49 65px 66px); transform-origin:74% 48%; }
+  .brandline { position:absolute; top:59px; left:83px; display:flex; align-items:center; gap:14px; font-size:23px; letter-spacing:2px; }
+  .brandline img { width:38px; height:38px; border-radius:10px; }
+  .spread { position:absolute; inset:111px 76px 92px; border-left:1px solid #69449435; border-top:1px solid #69449435; pointer-events:none; }
+  .edge-label { position:absolute; top:69px; right:83px; font-size:21px; color:var(--muted); }
+  .copy { position:absolute; width:680px; top:253px; left:112px; }
+  .copy h1 { font-size:83px; font-weight:750; letter-spacing:-5px; line-height:1.12; margin:0; text-wrap:balance; }
+  .copy p { font-size:34px; line-height:1.5; margin:28px 0 0; color:var(--muted); }
+  .open-value { position:absolute; left:786px; top:140px; width:565px; height:611px; color:var(--purple); text-align:center; transform:rotate(-7deg); }
+  .open-value::before,.open-value::after { content:""; position:absolute; inset:0; border-radius:7px 17px 17px 7px; z-index:-1; }
+  .open-value::before { background:#ded0ee; transform:translate(17px,15px) rotate(5deg); box-shadow:0 25px 53px #4a365637; }
+  .open-value::after { border:1px solid #9b7fb52c; border-left:9px solid #b39bda; background:repeating-linear-gradient(180deg,#fff9ee 0 56px,#efe4f0 57px 58px); box-shadow:3px 4px 10px #4537521c; }
+  .open-value .number { display:block; padding:22px 0 0; font:600 390px/.99 "Instrument Serif",Georgia,serif; letter-spacing:-36px; }
+  .open-value p { display:inline-block; margin:12px 0 0; font-size:36px; border-top:2px solid #6745c64f; width:280px; padding-top:18px; white-space:nowrap; }
+  .stamp { position:absolute; left:121px; top:657px; padding:16px 23px; background:#ded1f0; border-radius:5px; color:#4e3098; font-size:35px; font-weight:700; transform:rotate(-4deg); }
+  .phone { position:absolute; top:107px; left:0; width:359px; height:775px; border-radius:28px; overflow:hidden; background:#eeeaf4; box-shadow:0 2px 4px #2e20494a,15px 24px 49px #2e204943,0 0 0 1px #6b527b26; will-change:transform; }
+  /* The edge mask removes only the simulator bezel captured in the media. */
+  .phone img,.phone video { position:absolute; top:-1px; left:-2px; width:363px; aspect-ratio:332/718; }
+  .phone video { visibility:hidden; }
+  .phone video.visible { visibility:visible; }
+  .tap { position:absolute; overflow:visible; width:28px; height:28px; border-radius:50%; border:2px solid #7546de; background:#eee6fe88; box-shadow:0 0 0 7px #966cf438; transform:translate(-50%,-50%); }
+  .strip { position:absolute; left:0; top:355px; width:246px; padding:22px 23px; border-radius:9px; color:#372d48; background:#fff9ee; box-shadow:0 10px 27px #49324e2a; border-top:5px solid var(--purple); }
+  .strip span { display:block; color:var(--muted); font-size:21px; margin-bottom:7px; }
+  .strip strong { display:block; font-size:44px; font-weight:720; }
+  .viz { position:absolute; left:0; top:558px; width:573px; height:146px; }
+  .steps { display:flex; align-items:end; height:100%; gap:0; }
+  .steps i { width:88px; height:var(--rise); margin-bottom:var(--base); border-bottom:5px solid #6745c6; border-right:5px solid #6745c6; }
+  .steps i:last-child { border-right:0; }
+  .bars { display:flex; gap:26px; align-items:end; height:100%; border-bottom:1px solid #9987b0; padding:0 17px; }
+  .bars i { flex:1; height:var(--h); transform-origin:bottom; background:#cbb9e7; border-radius:5px 5px 0 0; }
+  .bars i:last-child { background:#6745c6; }
+  .legend { position:absolute; bottom:57px; left:112px; color:var(--muted); font-size:20px; }
+  /* Stickers are pinned to editorial margins, outside the live product viewport. */
+  .sticker { position:absolute; padding:13px 19px; display:flex; align-items:center; gap:12px; border:2px solid #fffaf2;
+    color:#513478; background:#ede0f6; border-radius:14px; box-shadow:0 3px 0 #6f559025,0 13px 27px #4f3c5b22;
+    font-size:26px; font-weight:730; white-space:nowrap; pointer-events:none; }
+  .sticker i { font:normal 42px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif; }
+  .sticker-book { left:1246px; top:155px; padding:16px; background:#fff5c7; }
+  .sticker-save { left:690px; top:660px; background:#ede0f6; }
+  .sticker-found { left:725px; top:583px; background:#fdf1cc; }
+  .fold { position:absolute; inset:0; pointer-events:none; background:linear-gradient(105deg,transparent 28%,#a782cb57 48%,#f9f3e8 51% 75%,#f9f3e800 99%); }
+  .end { position:absolute; inset:0; background:#2d2441; color:#f8f1e6; }
+  .end::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent 0 65px,#ddc6ff1b 66px 67px),radial-gradient(ellipse at 78% 85%,#5d4284 0,transparent 60%); }
+  .end-copy { position:absolute; left:145px; top:238px; }
+  .end-copy h2 { margin:0; font-size:87px; line-height:1.22; letter-spacing:-3px; }
+  .end-copy p { font-size:35px; color:#dac9ef; margin:23px 0 0; }
+  .scan { position:absolute; right:153px; top:249px; width:344px; text-align:center; }
+  .scan img { display:block; width:308px; height:308px; margin:auto; padding:11px; background:#fff; border-radius:20px; object-fit:contain; box-shadow:0 14px 50px #140c2344; }
+  .scan p { margin:22px 0 0; font-size:29px; color:#f9f2e9; }
+  .controls { display:flex; align-items:center; gap:11px; margin:16px 0 11px; }
+  button { border:1px solid #a593b596; border-radius:8px; padding:8px 13px; color:inherit; background:#f9f4ec; font:inherit; white-space:nowrap; cursor:pointer; }
+  button:hover { background:#ede2f5; }
+  button:focus-visible,input:focus-visible { outline:2px solid var(--purple); outline-offset:3px; }
+  input[type=range] { flex:1; min-width:30px; accent-color:var(--purple); }
+  output { color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  nav { display:flex; flex-wrap:wrap; gap:7px; }
+  nav button { color:var(--muted); padding:5px 10px; }
+  nav button[aria-current=true] { background:#e8dbf7; color:#4e2ba0; border-color:#916dda; }
+  @media(max-width:600px) { .controls { gap:6px; } button { padding:7px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="screen" id="screen" aria-label="北极星打卡：今天，又多读了 18 页">
+    <div class="stage" id="stage">
+      <div class="paper"></div>
+      <div class="rules" id="rules" aria-hidden="true"></div>
+      <div class="spread" aria-hidden="true"></div>
+      <div class="brandline"><img src="remotion-v2/public/brand.png" alt="">北极星打卡</div>
+      <div class="edge-label">阅读练习</div>
+      <div class="open-value" id="openingNumber"><span class="number">18</span><p>今天读的页数</p></div>
+      <div class="copy" id="copy"><h1 id="headline"></h1><p id="subtitle"></p></div>
+      <div class="stamp" id="stamp">230 + 18 = 248 页</div>
+      <div class="phone" id="phone">
+        <img id="still" src="remotion-v2/public/reading-panel.jpg" alt="北极星打卡真实页面">
+        <video id="recording" muted playsinline preload="auto" src="remotion-v2/public/reading-action.mp4"></video>
+        <div class="tap" id="tap" aria-hidden="true"></div>
+      </div>
+      <div class="strip" id="strip"><span>今天这次阅读</span><strong id="stripValue">25 分钟</strong></div>
+      <div class="viz" id="viz" aria-hidden="true">
+        <div class="steps" id="steps"><i style="--base:8px;--rise:16px"></i><i style="--base:19px;--rise:26px"></i><i style="--base:40px;--rise:28px"></i><i style="--base:63px;--rise:30px"></i><i style="--base:88px;--rise:29px"></i><i style="--base:112px;--rise:5px"></i></div>
+        <!-- Match the six visible bars from the real weekly chart, with 24 pages as its scale. -->
+        <div class="bars" id="bars"><i style="--h:75%"></i><i style="--h:41.7%"></i><i style="--h:91.7%"></i><i style="--h:100%"></i><i style="--h:100%"></i><i style="--h:75%"></i></div>
+      </div>
+      <div class="legend" id="legend">小程序页面与录屏 · 演示数据</div>
+      <div class="sticker sticker-book" id="bookSticker" aria-hidden="true"><i>📖</i></div>
+      <div class="sticker sticker-save" id="savedSticker" aria-hidden="true"><i>✨</i>记下了</div>
+      <div class="sticker sticker-found" id="foundSticker" aria-hidden="true"><i>🔖</i>找到了</div>
+      <div class="end" id="end">
+        <div class="end-copy"><h2 id="signoff">从量变到质变</h2><p id="endLine">先把今天这一笔记下来。</p></div>
+        <div class="scan" id="scan"><img src="remotion-v2/public/miniprogram-code.jpg" alt="北极星打卡小程序码"><p>微信扫码打开北极星打卡</p></div>
+      </div>
+      <div class="fold" id="fold" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="play" type="button">播放</button>
+    <input id="scrubber" type="range" min="0" max="30" step=".01" value="0" aria-label="播放进度">
+    <output id="time" for="scrubber">0.0 / 30.0 秒</output>
+    <button id="mute" type="button" aria-pressed="false">静音</button>
+    <button id="fullscreen" type="button">全屏</button>
+  </div>
+  <nav id="chapters" aria-label="镜头"></nav>
+  <audio id="score" preload="auto" src="remotion-v2/public/polaris-paper.wav"></audio>
+</main>
+<script>
+  const duration = 30;
+  const asset = (name) => 'remotion-v2/public/reading-' + name + '.jpg';
+  const ids = ['screen','stage','play','scrubber','time','score','recording','still','rules','openingNumber','copy','headline','subtitle',
+    'phone','tap','strip','stripValue','stamp','viz','steps','bars','legend','end','endLine','scan','fold','chapters','mute','fullscreen',
+    'bookSticker','savedSticker','foundSticker'];
+  const ui = Object.fromEntries(ids.map((name) => [name,document.getElementById(name)]));
+  const chapters = [
+    {at:0, label:'开场', headline:'今天，又多读了', sub:'一万小时，得从今天这 25 分钟算起。'},
+    {at:4.1, label:'记一次', headline:'这一笔，记两项。', sub:'时间和页数，一起保存。'},
+    {at:11, previewAt:13.15, label:'累计', headline:'18 页，添进总数。', sub:'每记一次，累计就往前走一步。'},
+    {at:16.4, label:'分布', headline:'哪天读得多？', sub:'每天新增的页数，一眼就能比较。'},
+    {at:20.5, label:'日历', headline:'翻回那一天。', sub:'点开日期，找回那次阅读。'},
+    {at:25.1, previewAt:27.1, label:'片尾'},
+  ];
+
+  // All visual states follow the playhead so jumping backward restores the matching media and overlays.
+  const chapterButtons = chapters.map(({at,previewAt,label}) => {
+    const button = document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.onclick=() => seek(previewAt ?? (at===0 ? 0 : at+.38));
+    ui.chapters.append(button);
+    return button;
+  });
+  const stills = ['home','panel','saved','pages','distribution','calendar','selected','history'];
+  stills.forEach((name) => { new Image().src = asset(name); });
+  new ResizeObserver(() => {
+    ui.stage.style.setProperty('--fit', Math.min(ui.screen.clientWidth/1600,ui.screen.clientHeight/900));
+  }).observe(ui.screen);
+
+  let position=0;
+  let anchor=0;
+  let playing=false;
+  let request=0;
+  let currentChapter=-1;
+  const clamp=(n)=>Math.min(1,Math.max(0,n));
+  const ramp=(t,start,length)=>clamp((t-start)/length);
+  const ease=(t,start,length)=>1-Math.pow(1-ramp(t,start,length),3);
+  const show=(element,alpha)=>{
+    element.style.opacity=clamp(alpha);
+    element.style.visibility=alpha>0?'visible':'hidden';
+  };
+
+  // Key the reactions to the artwork and the actual demo actions so seeking never restarts a CSS animation.
+  const reactions = [
+    { element:ui.bookSticker, at:.38, end:3.5, angle:9 },
+    { element:ui.savedSticker, at:8.64, end:10.93, angle:-8 },
+    { element:ui.foundSticker, at:22.28, end:24.76, angle:6 },
+  ];
+  function showReactions(t) {
+    for (const {element,at,end,angle} of reactions) {
+      const arrive=ease(t,at,.32);
+      const leave=ramp(t,end-.23,.23);
+      const settle=Math.sin(ramp(t,at,.55)*Math.PI)*.1;
+      element.style.transform='translateY('+((1-arrive)*30-leave*15)+'px) rotate('+angle+'deg) scale('+(0.8+arrive*.2+settle)+')';
+      show(element,arrive*(1-leave));
+    }
+  }
+
+  function syncRecording(t, hard) {
+    const active=t>=5.35&&t<10.9;
+    ui.recording.classList.toggle('visible',active&&ui.recording.readyState>=2);
+    if(!active){
+      if(!ui.recording.paused) ui.recording.pause();
+      return;
+    }
+    // The slider portion is condensed. Play the native save animation at its recorded speed.
+    const source=t<8.2?.82+(t-5.35)*1.4:4.81+(t-8.2);
+    ui.recording.playbackRate=t<8.2?1.4:1;
+    if(ui.recording.readyState>=1 && (hard||Math.abs(ui.recording.currentTime-source)>.17)) ui.recording.currentTime=source;
+    if(playing&&ui.recording.paused) ui.recording.play().catch(()=>{});
+    if(!playing&&!ui.recording.paused) ui.recording.pause();
+  }
+
+  function showPhone(t, index) {
+    const entrance=ease(t,3.7,.76);
+    const cross=ease(t,10.8,1.05);
+    const leave=ramp(t,24.5,.82);
+    const left=1040-897*cross+230*(1-entrance);
+    // The phone travels across the spread once, then holds still for chart comparisons.
+    ui.phone.style.transform='translateX('+(left-290*leave)+'px) rotate('+((1-entrance)*11-5*leave)+'deg)';
+    show(ui.phone,entrance*(1-leave));
+    let name='home';
+    if(t>=5.27&&t<8.2) name='panel';
+    if(t>=8.2&&t<11.5) name='saved';
+    if(t>=11.5) name='pages';
+    if(t>=16.65) name='distribution';
+    if(t>=20.8) name='calendar';
+    if(t>=22.1) name='selected';
+    if(t>=23.09) name='history';
+    const next=asset(name);
+    if(ui.still.getAttribute('src')!==next) ui.still.src=next;
+    const taps = [[5.05,26,54],[11.27,24,44],[16.4,50,41],[20.52,79,41],[21.85,74,74]];
+    const target=taps.find(([at])=>t>=at&&t<at+.48);
+    show(ui.tap,target&&index>0?1-ramp(t,target[0],.48):0);
+    if(target){
+      ui.tap.style.left=target[1]+'%';
+      ui.tap.style.top=target[2]+'%';
+    }
+  }
+
+  function render(t, hard=false) {
+    position=t;
+    const index=chapters.findLastIndex(({at})=>at<=t);
+    const chapter=chapters[index];
+    if(index!==currentChapter){
+      ui.headline.textContent=chapter.headline??'';
+      ui.subtitle.textContent=chapter.sub??'';
+      chapterButtons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
+      currentChapter=index;
+    }
+    const motion=ease(t,index===2?11.54:chapter.at,.47);
+    const camera=ease(t,10.8,1.05);
+    ui.rules.style.transform='translateY('+(-t*2)+'px) rotate('+(-6+camera*6)+'deg)';
+    ui.copy.style.left=(112+600*camera)+'px';
+    ui.copy.style.top=(index===2?215:252)+'px';
+    ui.copy.style.transform='translateY('+((1-motion)*18)+'px)';
+    show(ui.copy,index===0?1-ramp(t,3.6,.48):index<5?motion:0);
+    ui.openingNumber.style.transform='translateX('+(-ramp(t,3.1,1.1)*250)+'px) rotate(-7deg) scale('+(1-ramp(t,3.45,.67)*.24)+')';
+    show(ui.openingNumber,1-ramp(t,3.48,.65));
+    showPhone(t,index);
+    ui.strip.style.left=(700-90*ease(t,7.1,1.05))+'px';
+    ui.stripValue.textContent=t<7.07?'25 分钟':'18 页';
+    show(ui.strip,ease(t,5.88,.35)*(1-ramp(t,9.8,.5)));
+    ui.stamp.style.left='722px';
+    ui.stamp.style.transform='translateY('+((1-ease(t,12.25,.52))*35)+'px) rotate(-4deg)';
+    show(ui.stamp,ease(t,12.25,.47)*(1-ramp(t,16.18,.2)));
+    ui.viz.style.left='726px';
+    show(ui.viz,(index===2||index===3)?1:0);
+    ui.steps.style.display=index===2?'flex':'none';
+    ui.steps.style.clipPath='inset(0 '+((1-ease(t,12.6,1.23))*100)+'% 0 0)';
+    ui.bars.style.display=index===3?'flex':'none';
+    ui.bars.style.transformOrigin='bottom';
+    ui.bars.style.transform='scaleY('+ease(t,16.75,.81)+')';
+    ui.legend.style.left=(112+610*camera)+'px';
+    show(ui.legend,t>=4.1&&t<25.0?1:0);
+    const outro=ease(t,24.76,.68);
+    ui.end.style.transform='translateX('+((1-outro)*1600)+'px)';
+    show(ui.end,outro>0?1:0);
+    show(ui.scan,ease(t,26.4,.64));
+    show(ui.endLine,ease(t,25.85,.5));
+    const turn=t>=10.8&&t<11.72?ramp(t,10.8,.92):0;
+    ui.fold.style.transform='translateX('+(-1740+turn*3480)+'px)';
+    show(ui.fold,turn>0&&turn<1?.56:0);
+    showReactions(t);
+    syncRecording(t,hard);
+    ui.scrubber.value=t;
+    ui.time.value=t.toFixed(1)+' / 30.0 秒';
+  }
+
+  // The media elements follow the same clock across normal playback, seeks and chapter navigation.
+  function tick(now){
+    if(!playing) return;
+    const t=Math.min(duration,(now-anchor)/1000);
+    render(t);
+    ui.score.volume=.62*(1-ramp(t,28.4,1.6));
+    if(t>=duration) pause();
+    else request=requestAnimationFrame(tick);
+  }
+  function pause(){
+    playing=false;
+    cancelAnimationFrame(request);
+    ui.score.pause();
+    ui.recording.pause();
+    ui.play.textContent=position>=duration?'重播':'播放';
+  }
+  function seek(value){
+    if(playing) anchor=performance.now()-value*1000;
+    if(ui.score.readyState>=1) ui.score.currentTime=value;
+    render(value,true);
+    if(value>=duration) pause();
+    else if(!playing) ui.play.textContent='播放';
+  }
+  function togglePlayback(){
+    if(playing){pause();return;}
+    if(position>=duration) seek(0);
+    anchor=performance.now()-position*1000;
+    playing=true;
+    ui.play.textContent='暂停';
+    if(ui.score.readyState>=1) ui.score.currentTime=position;
+    ui.score.play().catch(()=>{});
+    request=requestAnimationFrame(tick);
+  }
+  ui.play.addEventListener('click',togglePlayback);
+  ui.scrubber.addEventListener('input',()=>seek(Number(ui.scrubber.value)));
+  ui.mute.addEventListener('click',()=>{
+    ui.score.muted=!ui.score.muted;
+    ui.mute.textContent=ui.score.muted?'开声音':'静音';
+    ui.mute.setAttribute('aria-pressed',String(ui.score.muted));
+  });
+  ui.fullscreen.addEventListener('click',()=>{
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    else ui.screen.requestFullscreen().catch(()=>{});
+  });
+  ui.recording.addEventListener('loadeddata',()=>syncRecording(position,true));
+  ui.score.addEventListener('loadedmetadata',()=>{ ui.score.currentTime=position; });
+  render(0);
+</script>
+</body>
+</html>

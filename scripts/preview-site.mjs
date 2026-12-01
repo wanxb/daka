@@ -13,6 +13,8 @@ const types = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.mp4': 'video/mp4',
 };
 const server = createServer(async (request, response) => {
   if (!['GET', 'HEAD'].includes(request.method)) {
@@ -29,12 +31,38 @@ const server = createServer(async (request, response) => {
   try {
     const body = await readFile(target);
     const extension = target.pathname.slice(target.pathname.lastIndexOf('.'));
-    response.writeHead(200, {
+    const headers = {
       'Content-Type': types[extension] || 'application/octet-stream',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-    });
-    response.end(request.method === 'HEAD' ? undefined : body);
+      'Content-Length': body.length,
+    };
+    // Media players seek with single byte ranges; mirror static hosting locally, including suffix and invalid-range responses.
+    let start = 0;
+    let end = body.length - 1;
+    const range = extension === '.mp4' && request.headers.range;
+    if (extension === '.mp4') headers['Accept-Ranges'] = 'bytes';
+    if (range) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (match && (match[1] || match[2])) {
+        start = match[1] ? Number(match[1]) : Math.max(0, body.length - Number(match[2]));
+        end = match[1] && match[2] ? Math.min(Number(match[2]), end) : end;
+      } else start = body.length;
+      if (
+        !Number.isSafeInteger(start) ||
+        !Number.isSafeInteger(end) ||
+        start > end ||
+        start >= body.length
+      ) {
+        response.writeHead(416, { 'Content-Range': `bytes */${body.length}`, 'Content-Length': 0 });
+        response.end();
+        return;
+      }
+      headers['Content-Range'] = `bytes ${start}-${end}/${body.length}`;
+      headers['Content-Length'] = end - start + 1;
+    }
+    response.writeHead(range ? 206 : 200, headers);
+    response.end(request.method === 'HEAD' ? undefined : body.subarray(start, end + 1));
   } catch {
     // A missing public asset is reported honestly without leaking filesystem paths to the browser.
     response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

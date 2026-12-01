@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北极星打卡《这一笔》</title>
+<link rel="stylesheet" href=".build/preview.css">
+<style>
+  /* Fit the portrait frame and keep review controls reachable in a short desktop window. */
+  body{margin:0;background:#10201b;color:#eee9dc;font-family:system-ui,sans-serif}
+  main{padding:16px 12px 12px;display:grid;justify-items:center;gap:12px}
+  .preview-stage,.transport{width:min(calc((100dvh - 166px) * .5625),100%,505px)}
+  .preview-stage{aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#122520}
+  .preview-wide{aspect-ratio:16/9}
+  .preview-wide,.transport-wide{width:min(calc((100dvh - 166px) * 1.77778),100%,1440px)}
+  .transport{display:flex;align-items:center;gap:7px}
+  .transport input{flex:1;min-width:22px;accent-color:#aec68a}
+  .transport output{color:#eee9dc;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+  main:fullscreen{background:#10201b;align-content:center}
+  nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+  nav button,nav a,.transport button{color:inherit;background:#273d30;border:1px solid #415749;border-radius:8px;padding:5px 10px;font:inherit;text-decoration:none;cursor:pointer}
+  nav button:hover,nav a:hover,nav a[aria-current],.transport button:hover{background:#3a5142}
+</style>
+</head>
+<body>
+<div id="preview"></div>
+<script defer src=".build/preview.js"></script>
+</body>
+</html>

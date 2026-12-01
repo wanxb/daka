@@ -8,6 +8,9 @@ for (const name of ['index.html', 'styles.css', 'app.js']) {
 siteAssets.set('/', new URL('index.html', site));
 for (const name of [
   'brand.webp',
+  // The selected final film is a public release asset; intermediate renders remain ignored under media/.
+  'product-film.mp4',
+  'product-film-poster.webp',
   'book.svg',
   'run.svg',
   'music.svg',

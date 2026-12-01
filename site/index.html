@@ -89,6 +89,30 @@
         </p>
       </section>
 
+      <!-- Playback is user-initiated: keep the original landscape composition and sound without a heavy first-page download. -->
+      <section id="film" class="film-section wrap section-anchor" aria-labelledby="film-title">
+        <h2 id="film-title">记下今天的这一笔。</h2>
+        <div class="film-player">
+          <video
+            class="product-film"
+            controls
+            playsinline
+            preload="none"
+            poster="assets/product-film-poster.webp"
+            width="1920"
+            height="1080"
+            aria-label="北极星打卡横版产品短片，58秒"
+          >
+            <source src="assets/product-film.mp4" type="video/mp4" />
+            你的浏览器暂不支持播放视频，可<a href="assets/product-film.mp4">打开产品短片</a>观看。
+          </video>
+          <button class="film-play" type="button" aria-label="播放北极星打卡产品短片，58秒">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" /></svg>
+            <span>播放短片 <small>58秒</small></span>
+          </button>
+        </div>
+      </section>
+
       <section id="record" class="record-section section-anchor" aria-labelledby="record-title">
         <div class="feature-layout wrap">
           <div class="record-visual" aria-label="双项记录功能展示">

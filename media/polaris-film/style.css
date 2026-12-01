@@ -1,0 +1,202 @@
+/* Keep production text clear of mobile overlay zones and set the whole UI in a single type system. */
+:root {
+  font-family: "Microsoft YaHei", sans-serif;
+  --ink: #13251f;
+  --warm-white: #f4f0e2;
+  --soft-green: #dae8bd;
+}
+* { box-sizing: border-box; }
+.dark {
+  background: radial-gradient(ellipse at 72% 62%, #294d39 0%, #112b24 48%, #0c1b19 83%);
+  color: var(--warm-white);
+}
+.light {
+  background: radial-gradient(ellipse at 63% 62%, #fff9e8, transparent 60%), #e4ede0;
+  color: var(--ink);
+}
+.warm {
+  background: radial-gradient(ellipse at 58% 76%, #f3e3c6, transparent 70%), #d6bd99;
+  color: #2d2319;
+}
+.brand {
+  position: absolute;
+  top: 104px;
+  left: 86px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: .035em;
+}
+.brand img { width: 52px; height: 52px; border-radius: 13px; }
+.headline {
+  position: absolute;
+  top: 244px;
+  left: 82px;
+  right: 82px;
+  font-weight: 750;
+  font-size: 93px;
+  line-height: 1.14;
+  letter-spacing: -.045em;
+}
+.line { overflow: hidden; padding-bottom: 8px; }
+.question .headline { top: 287px; font-size: 112px; }
+.question .line + .line { color: var(--soft-green); }
+
+/* Page grain and the center shadow keep the fold legible as a physical object. */
+.book-space { position: absolute; left: 54px; top: 685px; width: 972px; height: 790px; perspective: 1550px; }
+.book {
+  position: absolute;
+  inset: 45px 25px 95px;
+  transform: rotateX(17deg) rotateZ(-12deg);
+  transform-style: preserve-3d;
+  border-radius: 38px;
+  background: #5e7252;
+  box-shadow: 0 66px 90px #020c07bd, 0 12px 0 7px #384d37;
+}
+.book-paper,.leaf-print {
+  color: #686147;
+  background: repeating-linear-gradient(0deg, #7f734808 0 1px, transparent 1px 3px), #f5e8c8;
+  overflow: hidden;
+}
+.book-paper { position: absolute; top: 16px; bottom: 13px; width: 440px; }
+.left-paper { right: 50%; border-radius: 20px 16px 30px 8px; box-shadow: inset -33px 0 47px -35px #493a20; }
+.right-paper { left: 50%; border-radius: 16px 20px 8px 30px; box-shadow: inset 33px 0 47px -35px #493a20; }
+.turning-leaf { position: absolute; left: 50%; top: 16px; bottom: 13px; transform-style: preserve-3d; }
+.leaf-strip { position: absolute; top: 0; bottom: 0; transform-origin: left; transform-style: preserve-3d; }
+/* Opposite faces use their own print so lettering remains readable through the turn. */
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.leaf-back { transform: rotateY(180deg); }
+.leaf-print { position: absolute; top: 0; bottom: 0; width: 440px; }
+.leaf-face::after { content: ""; position: absolute; inset: 0; background: rgb(88 64 31 / var(--leaf-shade)); }
+.leaf-shadow {
+  position: absolute;
+  inset: 22px 220px 20px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #6e5836 47%, transparent);
+}
+/* Book typography uses a short measure and paragraph indent so the excerpt reads as a printed spread. */
+.book-text {
+  position: absolute;
+  inset: 44px 38px 33px;
+  font: 500 23px/1.52 "SimSun", "Noto Serif CJK SC", serif;
+  color: #403720;
+}
+.book-text header { font-size: 18px; padding-bottom: 10px; border-bottom: 1px solid #aa9672; }
+.book-text h2 { margin: 19px 0 11px; font-size: 33px; font-weight: 700; }
+.book-text p { text-indent: 2em; margin: 17px 0 0; text-align: justify; text-justify: inter-ideograph; }
+.book-text footer { position: absolute; bottom: 0; left: 0; font-size: 16px; color: #69593c; }
+.pair { position: absolute; top: 480px; left: 88px; display: flex; align-items: center; gap: 32px; font-size: 45px; }
+.pair b { font: 700 79px "Bahnschrift", sans-serif; letter-spacing: -.03em; }
+.pair i { height: 41px; width: 1px; background: #758876; }
+.phone {
+  position: absolute;
+  aspect-ratio: 332/718;
+  overflow: hidden;
+  border-radius: 35px;
+  isolation: isolate;
+  box-shadow: 0 0 0 1px #53695e78, 0 50px 92px #00191055;
+  background: #ebeaf0;
+}
+.phone img,.phone .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.phone .shade { background: #181928; }
+.tap { position: absolute; display: block; width: 57px; height: 57px; border: 4px solid #dce6b8; border-radius: 50%; box-shadow: 0 0 0 2px #29453384; }
+.receipt {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+  transform-origin: top left;
+  pointer-events: none;
+}
+/* For playback the device itself is the viewport, so the native fixed layer becomes local. */
+.receipt .celebration-stage { position: absolute; }
+.phone .receipt .celebration-ink { position: static; width: 74px; height: 74px; }
+.receipt-toast {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 12px;
+  min-height: 52px;
+  border-radius: 16px;
+  background: #29292eef;
+  color: white;
+  font-size: 14px;
+  z-index: 30;
+}
+.receipt-toast span { flex: 1; }
+.receipt-toast strong { border: 1px solid #ffffff55; border-radius: 7px; padding: 4px 8px; font-weight: 600; }
+.example-label { position: absolute; left: 86px; top: 228px; font-size: 70px; font-weight: 700; }
+.hero-number { position: absolute; left: 80px; top: 305px; font: 700 168px "Bahnschrift", sans-serif; letter-spacing: -.065em; }
+.hero-number small { font: 650 58px "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+.example-copy { position: absolute; top: 504px; left: 92px; font-size: 39px; }
+.chapter-label { position: absolute; left: 85px; top: 219px; font-size: 38px; }
+.chart .headline { top: 274px; font-size: 80px; }
+.caption {
+  position: absolute;
+  left: 63px;
+  right: 63px;
+  bottom: 101px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  font: 600 44px/1.4 "Microsoft YaHei", sans-serif;
+  color: #fffaf1;
+}
+.caption span { padding: 13px 25px; border-radius: 17px; background: #13221eef; }
+.close .rings {
+  position: absolute;
+  inset: 138px -240px 24px;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 109px, #c4dc9c22 110px, transparent 112px 147px);
+  mask-image: radial-gradient(ellipse, #000 11%, transparent 81%);
+}
+.lockup { position: absolute; top: 340px; width: 100%; display: grid; justify-items: center; gap: 33px; text-align: center; }
+.close-brand { display: contents; }
+.lockup .headline { position: static; font-size: 104px; }
+.large-logo { width: 145px; height: 145px; border-radius: 35px; box-shadow: 0 20px 40px #041b11bb; }
+.end-copy { font-size: 52px; color: var(--soft-green); }
+.code { margin-top: 55px; width: 300px; height: 300px; padding: 13px; border-radius: 28px; background: white; }
+.search-copy { font-size: 41px; }
+
+/* The wide edit gives the device a fixed column. Narration never covers the UI. */
+.film-wide .brand { left: 126px; top: 87px; font-size: 29px; }
+.film-wide .brand img { width: 46px; height: 46px; }
+.film-wide .headline { left: 122px; right: auto; width: 1030px; top: 304px; font-size: 106px; }
+.film-wide .question .headline { top: 327px; font-size: 108px; }
+.film-wide .book-space { left: 893px; top: 138px; }
+.film-wide .pair { left: 129px; top: 584px; gap: 34px; font-size: 43px; }
+.film-wide .pair b { font-size: 82px; }
+.film-wide .example-label { left: 125px; top: 269px; font-size: 72px; }
+.film-wide .hero-number { left: 114px; top: 353px; font-size: 218px; }
+.film-wide .hero-number small { font-size: 58px; }
+.film-wide .example-copy { left: 130px; top: 602px; }
+.film-wide .chapter-label { left: 129px; top: 302px; font-size: 36px; }
+.film-wide .chart .headline { top: 377px; font-size: 86px; }
+.film-wide .caption {
+  left: 124px;
+  right: auto;
+  bottom: 105px;
+  max-width: 1040px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 36px;
+}
+.film-wide .caption span { border-radius: 12px; padding: 11px 20px; }
+.film-wide .close .rings { inset: -380px -200px; transform: translateX(220px); }
+/* Use separate brand and scan areas so the code keeps its quiet zone and square proportions. */
+.film-wide .lockup { top: 244px; left: 126px; width: 1668px; height: 537px; display: block; text-align: left; }
+.film-wide .close-brand { display: block; width: 840px; text-align: left; }
+.film-wide .lockup .large-logo { width: 114px; height: 114px; border-radius: 26px; }
+.film-wide .lockup .headline { position: static; width: 840px; margin-top: 42px; font-size: 114px; text-align: left; }
+.film-wide .end-copy { margin-top: 19px; font-size: 49px; }
+.film-wide .code { position: absolute; left: 1120px; top: 42px; width: 320px; height: 320px; margin: 0; }
+.film-wide .search-copy { position: absolute; left: 1049px; top: 395px; width: 462px; text-align: center; font-size: 31px; }

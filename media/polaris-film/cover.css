@@ -1,0 +1,62 @@
+/* Give the brand its own cover layout while preserving the contrast of the app screenshots. */
+.cover {
+  isolation: isolate;
+  overflow: hidden;
+  color: #f7f3ff;
+  background: radial-gradient(ellipse at 72% 69%,#513282 0%,#282054 38%,transparent 66%),#101226;
+}
+.cover-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 13% 56%,#b3aefd 0 2px,transparent 3px),
+    radial-gradient(circle at 87% 27%,#c7bcff 0 2px,transparent 3px),
+    radial-gradient(circle at 76% 12%,#c7bcff 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 93% 55%,#d5c9ff 0 2px,transparent 3px),
+    radial-gradient(circle at 34% 87%,#c7bcff 0 1.5px,transparent 2.5px);
+}
+.cover-orbits {
+  position: absolute;
+  inset: 24% -26% -11% -24%;
+  background: repeating-radial-gradient(ellipse at center,transparent 0 82px,#c3a7ff35 83px,transparent 85px 130px);
+  transform: rotate(-19deg) scaleY(.63);
+  mask-image: radial-gradient(ellipse,#000 18%,transparent 72%);
+}
+.cover-star {
+  position: absolute;
+  clip-path: polygon(50% 0,58% 41%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 41%);
+  background:#d5c8ff;
+}
+.cover-star-large { width:109px;height:109px;left:80%;top:19%;opacity:.8; }
+.cover-star-small { width:36px;height:36px;left:11%;top:77%;opacity:.68; }
+.cover-copy { position:absolute;left:96px;top:152px;z-index:2; }
+.cover-mark { width:135px;height:135px;border-radius:31px;display:block;box-shadow:0 18px 64px #7d6bd270; }
+.cover-copy h1 { font-size:131px;font-weight:800;line-height:1.09;letter-spacing:-.06em;margin:48px 0 20px;white-space:nowrap; }
+.cover-copy p { color:#ddd0ff;font-size:55px;line-height:1.4;font-weight:600;margin:0; }
+.cover-break { display:none; }
+.cover-product { position:absolute;inset:0;z-index:1; }
+.cover-phone,.cover-chart {
+  position:absolute;
+  overflow:hidden;
+  background:#ecebf1;
+  border:2px solid #e6dafa78;
+  box-shadow:0 45px 115px #0c092ac9,0 10px 28px #5e468070;
+}
+.cover-phone { left:540px;top:741px;width:392px;aspect-ratio:332/718;border-radius:36px;transform:rotate(8deg); }
+.cover-phone img { width:100%;height:100%;display:block; }
+/* The chart crop deliberately includes the real tabs and axes from the capture. */
+.cover-chart { left:106px;top:977px;width:485px;height:432px;border-radius:34px;transform:rotate(-10deg); }
+.cover-chart img { display:block;position:absolute;left:-13px;top:-398px;width:508px;height:auto; }
+.cover-wide { background:radial-gradient(ellipse at 74% 60%,#513282 0%,#29204f 35%,transparent 68%),#101226; }
+.cover-wide .cover-copy { left:141px;top:184px; }
+.cover-wide .cover-mark { width:108px;height:108px;border-radius:25px; }
+.cover-wide .cover-copy h1 { margin:43px 0 24px;font-size:145px; }
+.cover-wide .cover-copy p { font-size:52px; }
+.cover-wide .cover-break { display:initial; }
+.cover-wide .cover-orbits { inset:-18% -15% -12% 20%; }
+.cover-wide .cover-star-large { left:87%;top:18%; }
+.cover-wide .cover-star-small { left:51%;top:75%; }
+.cover-wide .cover-phone { left:1291px;top:128px;width:354px; }
+.cover-wide .cover-chart { left:892px;top:323px;width:535px;height:464px; }
+.cover-wide .cover-chart img { left:-14px;top:-439px;width:558px; }
