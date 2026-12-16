@@ -2,7 +2,8 @@
 const site = new URL('../site/', import.meta.url);
 const demo = new URL('../prototype/', import.meta.url);
 export const siteAssets = new Map();
-for (const name of ['index.html', 'styles.css', 'app.js']) {
+// robots/sitemap/llms are public discovery files for search engines and AI answers; they carry no user data.
+for (const name of ['index.html', 'styles.css', 'app.js', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
   siteAssets.set(`/${name}`, new URL(name, site));
 }
 siteAssets.set('/', new URL('index.html', site));
