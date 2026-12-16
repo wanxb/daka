@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daka.bbing.xyz/sitemap.xml

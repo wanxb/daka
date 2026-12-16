@@ -6,8 +6,74 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="北极星打卡，用时间和数量记录阅读、运动与练习。回看累计、分布和日历，让每天的投入清楚可见。"
+      content="北极星打卡是免费的微信打卡小程序，用时间和数量一起记录阅读、跳绳、练琴、运动与练习，回看累计、分布和日历。微信搜索「北极星打卡」即可使用。"
     />
+    <link rel="canonical" href="https://daka.bbing.xyz/" />
+    <!-- Share cards reuse the official film poster so forwarded links show the real product, not a blank preview. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="北极星打卡" />
+    <meta property="og:title" content="北极星打卡 · 记下今天，看见日积月累" />
+    <meta
+      property="og:description"
+      content="免费微信打卡小程序：一次记清时间和数量，读了30分钟、跳了1000次，回头看累计、分布和日历。"
+    />
+    <meta property="og:url" content="https://daka.bbing.xyz/" />
+    <meta property="og:image" content="https://daka.bbing.xyz/assets/product-film-poster.webp" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="北极星打卡 · 记下今天，看见日积月累" />
+    <meta
+      name="twitter:description"
+      content="免费微信打卡小程序：用时间和数量记录每一次投入，看见日积月累。"
+    />
+    <meta name="twitter:image" content="https://daka.bbing.xyz/assets/product-film-poster.webp" />
+    <!-- Structured data mirrors only facts stated on this page, so search and AI answers stay accurate. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "北极星打卡",
+            "url": "https://daka.bbing.xyz/",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "WeChat",
+            "inLanguage": "zh-CN",
+            "description": "免费微信打卡小程序，用时间和数量一起记录阅读、跳绳、练琴、运动与练习，回看累计、分布和日历。",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "北极星打卡可以用来记录哪些事？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "阅读的时间和页数、跳绳的次数、运动或练琴的时间，都可以。每个项目独立设置记录方式、数量单位、范围与默认值，时间和数量分别累计。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "北极星打卡免费吗？怎么开始使用？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "免费。在微信里搜索「北极星打卡」即可打开使用，也可以扫描官网的小程序码。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "北极星打卡的数据存在哪里？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "记录保存在本机，不上传服务器。换手机或清除小程序数据前请留意，当前版本没有云同步和导出。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <title>北极星打卡 · 记下今天，看见日积月累</title>
     <link rel="icon" href="assets/brand.webp" type="image/webp" />
     <link rel="stylesheet" href="styles.css" />
@@ -44,7 +110,9 @@
             ></a>
             <a class="web-demo-link" href="#experience">先在网页试一试</a>
           </div>
-          <p class="hero-note">一款专注记录与统计的微信小程序</p>
+          <p class="hero-note">
+            一款专注记录与统计的免费微信小程序<br />手机上打开本页时，在微信搜索「北极星打卡」即可使用
+          </p>
         </div>
         <!-- One upright live preview owns the experience; the other frames are inert product illustrations. -->
         <figure class="hero-product" id="experience" tabindex="-1">
@@ -311,6 +379,24 @@
               在首页打开记录面板，选择实际发生的日期即可补记。已有记录可以在项目详情中修改或删除，统计随之更新。新记录与单条删除还提供短时撤销。
             </p>
           </details>
+          <details>
+            <summary>
+              免费吗？怎么开始使用？<svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>免费。在微信里搜索「北极星打卡」即可打开使用，也可以扫描本页的小程序码。</p>
+          </details>
+          <details>
+            <summary>
+              数据存在哪里？<svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              记录保存在本机，不上传服务器。换手机或清除小程序数据前请留意，当前版本没有云同步和导出。
+            </p>
+          </details>
         </div>
       </section>
 
@@ -332,7 +418,9 @@
             alt="北极星打卡正式小程序码，请使用微信扫一扫"
             loading="lazy"
           />
-          <figcaption><strong>北极星打卡</strong><span>微信扫一扫，开始记录</span></figcaption>
+          <figcaption>
+            <strong>北极星打卡</strong><span>微信扫一扫，或搜索「北极星打卡」，开始记录</span>
+          </figcaption>
         </figure>
       </section>
     </main>
