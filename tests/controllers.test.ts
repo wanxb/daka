@@ -132,6 +132,28 @@ test('正式页面与面板状态流程', async (t) => {
     await home.load();
     assert.deepEqual([...disk], writes);
   });
+  await t.test('时间选择器跨分钟更新默认时刻，只有确认选择才填入记录', async (t) => {
+    const project = (await service().snapshot()).projects[0];
+    const sheet = make(sheetOptions);
+    // Start one second before a minute boundary to check a row left open before the picker is tapped.
+    t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: new Date(2026, 11, 18, 9, 4, 59) });
+    try {
+      sheet.open(project);
+      sheet.toggleDate();
+      assert.equal(sheet.data.timePickerDefault, '09:04');
+      t.mock.timers.tick(1_000);
+      assert.equal(sheet.data.timePickerDefault, '09:05');
+      assert.equal(sheet.recordInput().localTime, '');
+      sheet.timeChange(event({}, '09:05'));
+      t.mock.timers.tick(60_000);
+      assert.equal(sheet.recordInput().localTime, '09:05');
+      sheet.clearTime();
+      assert.equal(sheet.data.timePickerDefault, '09:06');
+      assert.equal(sheet.recordInput().localTime, '');
+    } finally {
+      sheet.close();
+    }
+  });
   // Model selector responses separately from storage so lifecycle cancellation can invalidate late layout callbacks.
   const feedbackHome = async (projectId: string, delayed = false) => {
     const home = make(homeOptions),

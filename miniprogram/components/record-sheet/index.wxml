@@ -119,11 +119,12 @@
           </view>
         </picker>
         <view class="time-row">
+          <!-- The fallback positions the native wheels; only a confirmed selection fills the record. -->
           <picker
             disabled="{{busy}}"
             class="time-picker"
             mode="time"
-            value="{{time || '18:00'}}"
+            value="{{time || timePickerDefault}}"
             bindchange="timeChange"
           >
             <view class="date-row">

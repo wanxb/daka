@@ -30,6 +30,14 @@ import {
 } from '../../domain/input-limits';
 // Native Component options do not expose arbitrary instance fields; weak keys isolate sessions without view payloads.
 const submissions = new WeakMap<object, CommandReceipt>();
+// Refresh the native picker's starting value only while its row is visible and empty.
+const timePickerTimers = new WeakMap<object, ReturnType<typeof setTimeout>>();
+function stopTimePickerTimer(sheet: object) {
+  const timer = timePickerTimers.get(sheet);
+  if (timer !== undefined) clearTimeout(timer);
+  timePickerTimers.delete(sheet);
+}
+
 /** The session is disposable. Only the explicit save command may cross the repository boundary. */
 Component({
   data: {
@@ -43,6 +51,7 @@ Component({
     today: dateKey(),
     date: dateKey(),
     time: '',
+    timePickerDefault: '',
     note: '',
     dateOpen: false,
     noteOpen: false,
@@ -54,10 +63,24 @@ Component({
     noteLegacy: false,
     noteMaxlength: inputLimits.note * 2,
   },
+  lifetimes: {
+    detached() {
+      stopTimePickerTimer(this);
+    },
+  },
+  pageLifetimes: {
+    show() {
+      this.refreshTimePickerDefault();
+    },
+    hide() {
+      stopTimePickerTimer(this);
+    },
+  },
   methods: {
     open(project: Project, original?: PracticeRecord) {
       if (this.data.busy) return;
       submissions.delete(this);
+      stopTimePickerTimer(this);
       const fields = recordFields(project, original);
       this.setData({
         mounted: true,
@@ -91,11 +114,13 @@ Component({
     },
     close() {
       if (this.data.busy) return;
+      stopTimePickerTimer(this);
       // Keep geometry/content intact during the native exit animation; destroy the session only afterwards.
       this.setData({ opened: false, canSave: false });
       wx.hideKeyboard();
     },
     beforeLeave() {
+      stopTimePickerTimer(this);
       this.setData({ opened: false, canSave: false });
       if (!this.data.busy) wx.hideKeyboard();
     },
@@ -262,6 +287,21 @@ Component({
     toggleDate() {
       if (this.data.busy) return;
       this.setData({ dateOpen: !this.data.dateOpen });
+      this.refreshTimePickerDefault();
+    },
+    refreshTimePickerDefault() {
+      stopTimePickerTimer(this);
+      if (!this.data.opened || !this.data.dateOpen || this.data.time) return;
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      // The picker reads its value when opened. Keep it current across minute boundaries without filling the record.
+      const timePickerDefault = `${hours}:${minutes}`;
+      if (timePickerDefault !== this.data.timePickerDefault) this.setData({ timePickerDefault });
+      timePickerTimers.set(
+        this,
+        setTimeout(() => this.refreshTimePickerDefault(), 60_000 - (now.getTime() % 60_000)),
+      );
     },
     toggleNote() {
       if (this.data.busy) return;
@@ -278,6 +318,7 @@ Component({
     },
     timeChange(e: WechatMiniprogram.CustomEvent<{ value: string }>) {
       if (this.data.busy) return;
+      stopTimePickerTimer(this);
       this.setData({
         time: e.detail.value,
         dateDisplay: recordDateCaption(this.data.date, this.data.today, e.detail.value),
@@ -290,6 +331,7 @@ Component({
         time: '',
         dateDisplay: recordDateCaption(this.data.date, this.data.today, ''),
       });
+      this.refreshTimePickerDefault();
       this.syncCanSave();
     },
     noteInput(e: WechatMiniprogram.CustomEvent<{ value: string }>) {
